@@ -68,7 +68,7 @@ Add the matching private key as the repository secret `NOORSHINE_DEPLOY_KEY`. Wh
 gh secret set NOORSHINE_DEPLOY_KEY < ~/.ssh/noorshine-deploy
 ```
 
-In **Actions → Deploy NoorShine theme → Run workflow**, run `check` on `main` to review the transfer. Run `apply` to deploy the current theme. Later pushes to `main` that change the theme or its deployment files run automatically. For a local deploy, export the four connection variables and run `bash scripts/deploy-theme.sh check` followed by `bash scripts/deploy-theme.sh apply`. The local script reads `~/.ssh/noorshine-deploy` by default.
+Production uses WooCommerce's official Storefront theme. The custom NoorShine theme workflow runs only when manually dispatched. In **Actions → Deploy NoorShine theme → Run workflow**, use `check` to review a transfer or `apply` to sync the custom theme files without activating the theme. For a local transfer, export the four connection variables and run `bash scripts/deploy-theme.sh check` followed by `bash scripts/deploy-theme.sh apply`. The local script reads `~/.ssh/noorshine-deploy` by default.
 
 An apply run copies the installed theme to the private `~/.noorshine-theme-backups/` directory, syncs theme files over SSH, and compares the live stylesheet with the local source. The command preserves server-only files and scopes the transfer to the theme. Use the backup path printed by the run to restore overwritten theme files if needed.
 

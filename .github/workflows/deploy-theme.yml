@@ -1,12 +1,6 @@
 name: Deploy NoorShine theme
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'wp-content/themes/noorshine/**'
-      - 'scripts/deploy-theme.sh'
-      - '.github/workflows/deploy-theme.yml'
   workflow_dispatch:
     inputs:
       mode:

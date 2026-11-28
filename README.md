@@ -9,7 +9,7 @@ Production-oriented source for the NoorShine WooCommerce launch:
 - `scripts/` — secure, idempotent WordPress/WooCommerce REST automation.
 - `docs/` — audit, research, deployment, backup, testing, and approval notes.
 
-The photographed catalog uses WooCommerce drafts with proposed prices. Items opted into catalog previews appear publicly with ordering closed.
+Production uses WooCommerce's official Storefront theme and native shop, category, product, cart, and account pages. The 20 photographed listings are visible in the catalog with their existing PKR prices and out-of-stock status. The custom NoorShine theme and Product Designer are retained for recovery.
 
 ## Quick start
 
@@ -20,8 +20,8 @@ The photographed catalog uses WooCommerce drafts with proposed prices. Items opt
 
 See `docs/OWNER-APPROVALS.md` for the decisions still required.
 
-## Photographed catalog
+## Photographed catalog source
 
-Run `node scripts/owner-photo-catalog.mjs check` to review the live import state. The `apply` mode uses the WebP files in `assets/storefront/`. Add `--enable-catalog-preview` to make the photographed rows eligible for public, non-purchasable previews.
+Manage the live products from WooCommerce. The owner-photo script supports importing these source files into a draft catalog. Its `apply` mode uses the WebP files in `assets/storefront/`. The legacy custom-theme preview option remains available for a draft catalog running the NoorShine theme.
 
 To regenerate crops from archived originals on macOS, point `NOORSHINE_OWNER_SOURCE_DIR` to the recovered `captured-images` directory and run `node scripts/owner-photo-catalog.mjs prepare /path/to/banner.png`. Review the files in `dist/owner-catalog/` before replacing their optimized counterparts.
